@@ -4,7 +4,7 @@
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
 
-Portfólio pessoal desenvolvido para apresentar minha trajetória acadêmica em **Ciência da Computação**, experiência prática em **Suporte de TI**, certificações técnicas e projetos desenvolvidos nas áreas de **Desenvolvimento Web, Mobile e IoT**.
+Portfólio pessoal bilíngue (**PT / EN**) desenvolvido para apresentar minha trajetória acadêmica em **Ciência da Computação**, experiência prática em **Suporte de TI**, certificações técnicas e projetos desenvolvidos nas áreas de **Desenvolvimento Web, Mobile e IoT**.
 
 🔗 **Acesse o projeto online:** [https://carvalh0-samuel.github.io/Portfolio/](https://carvalh0-samuel.github.io/Portfolio/)
 
@@ -12,25 +12,30 @@ Portfólio pessoal desenvolvido para apresentar minha trajetória acadêmica em 
 
 ## ✨ Funcionalidades
 
-- **Tema Claro e Escuro (Dark Mode):** Alternância dinâmica entre temas com detecção automática da preferência do sistema operacional e persistência via `localStorage`.
-- **Design Totalmente Responsivo:** Layout adaptado para dispositivos móveis, tablets e desktops, incluindo menu de navegação mobile.
+- **Suporte Bilíngue (`PT / EN`):** Seletor dinâmico de idioma no cabeçalho com persistência via `localStorage`, traduzindo em tempo real toda a interface, navegação, seções, cards de projetos, modal, formulários e notificações.
+- **Tema Claro e Escuro (Dark Mode):** Alternância dinâmica entre temas com detecção automática da preferência do sistema operacional, persistência via `localStorage` e carregamento síncrono no `<head>` para evitar *flash* de tela branca (*FOUC*).
+- **Identidade Visual & Responsividade:** Paleta em tons de roxo, violeta e fúcsia, layout adaptado para dispositivos móveis, tablets e desktops (incluindo menu mobile) e estilos otimizados para impressão (`@media print`).
+- **Acessibilidade (a11y):** Navegação completa por teclado (`focus-visible`), atributos semânticos e ARIA (`role="dialog"`, `aria-modal`, `aria-expanded`), fechamento de modais pela tecla `Esc` e bloqueio de rolagem do fundo enquanto o modal está ativo.
 - **Download Direto do Currículo:** Botão de acesso rápido na seção inicial para baixar o currículo atualizado em PDF.
 - **Vitrine Interativa de Projetos:**
   - Filtro dinâmico por categoria (**Todos**, **Mobile**, **Web** e **IoT / Hardware**).
   - Modal detalhado com descrição completa, tecnologias utilizadas e link direto para o repositório no GitHub.
   - Ilustrações vetoriais (`SVG`) como *fallback* automático caso alguma imagem não seja carregada.
-- **Formulário de Contato Funcional:** Integração assíncrona via **FormSubmit** (sem necessidade de back-end), redirecionamento automático para o Gmail Web em ambientes locais, cópia rápida de e-mail com notificação *toast* e botão direto para o **WhatsApp**.
+- **Contato Seguro & Anti-Spam:**
+  - Formulário assíncrono integrado à **FormSubmit API** (sem necessidade de back-end) com validação de campos, proteção *honeypot*, *timeout* via `AbortController` e redirecionamento automático para o Gmail Web em ambientes locais.
+  - Proteção de dados contra *scrapers* (telefone parcialmente oculto com exibição sob demanda e montagem dinâmica de e-mail e WhatsApp em tempo de execução).
+  - Cópia rápida de e-mail via `Clipboard API` com notificação *toast*.
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **HTML5 Semântico**
-- **Tailwind CSS** (via CDN para estilização responsiva e utilitária)
-- **JavaScript (ES6+)** (manipulação do DOM, filtros dinâmicos, modal, controle de tema e requisições `fetch`)
-- **Lucide Icons & SVGs Customizados**
+- **HTML5 Semântico & SEO** (metatags descritivas, Open Graph, Twitter Cards e favicon SVG customizado)
+- **Tailwind CSS** (via CDN com configuração estendida de cores e modo escuro por classe)
+- **JavaScript (ES6+)** (arquitetura modular encapsulada via `IIFE`, delegação de eventos, internacionalização `i18n`, `Clipboard API`, `AbortController` e requisições `fetch`)
+- **Lucide Icons & SVGs Customizados** (com redundância de CDN para carregamento resiliente)
 - **Google Fonts** (`Inter`)
-- **FormSubmit API** (envio de mensagens do formulário de contato)
+- **FormSubmit API** (envio assíncrono de mensagens do formulário de contato)
 
 ---
 
