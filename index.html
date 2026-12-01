@@ -14,13 +14,52 @@
     <meta property="og:type" content="website">
     <meta id="og-title" property="og:title" content="Portfólio | Samuel Carvalho — TI & Desenvolvimento">
     <meta id="og-description" property="og:description" content="Conheça minha trajetória em Suporte de TI no CAU/BR, formação em Ciência da Computação e projetos em Web, Mobile e IoT.">
-    <meta property="og:locale" content="pt_BR">
+    <meta id="og-locale" property="og:locale" content="pt_BR">
     <meta property="og:image" content="assets/01.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Portfólio | Samuel Carvalho">
-    <meta name="twitter:description" content="Ciência da Computação • Suporte de TI & Desenvolvimento Web, Mobile e IoT.">
+    <meta id="twitter-title" name="twitter:title" content="Portfólio | Samuel Carvalho">
+    <meta id="twitter-description" name="twitter:description" content="Ciência da Computação • Suporte de TI & Desenvolvimento Web, Mobile e IoT.">
+
+    <!-- Dados Estruturados (Schema.org JSON-LD para SEO) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Samuel Marinho de Carvalho",
+        "jobTitle": "Estagiário de TI & Desenvolvedor",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Conselho de Arquitetura e Urbanismo do Brasil (CAU/BR)"
+        },
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Centro Universitário Estácio de Brasília"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "DF",
+            "addressCountry": "BR"
+        },
+        "knowsAbout": [
+            "IT Support",
+            "Enterprise Systems Administration",
+            "JavaScript",
+            "Python",
+            "React Native",
+            "HTML5",
+            "CSS3",
+            "MySQL",
+            "IoT",
+            "ESP32"
+        ],
+        "sameAs": [
+            "https://github.com/carvalh0-samuel",
+            "https://linkedin.com/in/carvalho-samuel"
+        ]
+    }
+    </script>
 
     <!-- Favicon SVG Personalizado -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%239333ea'/%3E%3Cstop offset='100%25' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3ESC%3C/text%3E%3C/svg%3E">
@@ -61,7 +100,7 @@
     </script>
 
     <!-- Lucide Icons (Versão fixada para estabilidade em produção) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script id="lucide-script" defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
     <style>
         /* Respeita preferência do sistema operacional para redução de movimento */
@@ -99,12 +138,12 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-purple-600 selection:text-white">
 
     <!-- Link de Pular para o Conteúdo (Acessibilidade) -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-purple-600 focus:text-white focus:font-semibold focus:shadow-lg">
+    <a href="#main-content" data-i18n="a11y.skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-purple-600 focus:text-white focus:font-semibold focus:shadow-lg">
         Pular para o conteúdo principal
     </a>
 
     <!-- Notificação Toast (Acessível via ARIA Live Region) -->
-    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700/50 dark:border-slate-200 max-w-sm">
             <span id="toast-icon-wrapper" class="shrink-0 text-emerald-400 dark:text-emerald-600">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -114,7 +153,7 @@
     </div>
 
     <!-- Cabeçalho & Navegação -->
-    <header class="fixed top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <header id="site-header" class="fixed top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
@@ -134,7 +173,7 @@
                 <!-- Controles (Idioma, Tema & Menu Mobile) -->
                 <div class="flex items-center gap-2.5">
                     <!-- Seletor de Idioma PT / EN -->
-                    <div role="group" aria-label="Selecionar idioma" class="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs font-bold tracking-wide select-none">
+                    <div id="lang-group" role="group" aria-label="Selecionar idioma" class="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs font-bold tracking-wide select-none">
                         <button type="button" id="lang-pt" data-lang="pt" aria-pressed="true" class="lang-btn text-purple-600 dark:text-purple-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded px-1">
                             PT
                         </button>
@@ -194,7 +233,7 @@
                             <span data-i18n="hero.ctaProjects">Ver Projetos</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        <a id="download-cv-btn" href="assets/Curriculo - Samuel Carvalho.pdf" download="Curriculo - Samuel Carvalho.pdf" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold border border-slate-200 dark:border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-all flex items-center justify-center gap-2">
+                        <a id="download-cv-btn" href="assets/Samuel_Carvalho_CV.pdf" download="Samuel_Carvalho_CV.pdf" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold border border-slate-200 dark:border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-all flex items-center justify-center gap-2">
                             <i data-lucide="download" class="w-4 h-4 text-purple-600 dark:text-purple-400"></i>
                             <span data-i18n="hero.ctaResume">Baixar Currículo</span>
                         </a>
@@ -407,11 +446,11 @@
                     </div>
 
                     <!-- Filtros -->
-                    <div role="group" aria-label="Filtrar projetos por categoria" class="flex flex-wrap gap-2 no-print" id="project-filters">
-                        <button type="button" data-filter="all" data-i18n="projects.filterAll" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-purple-600 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">Todos</button>
-                        <button type="button" data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">Mobile</button>
-                        <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">Web</button>
-                        <button type="button" data-filter="iot" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">IoT / Hardware</button>
+                    <div id="project-filters" role="group" aria-label="Filtrar projetos por categoria" class="flex flex-wrap gap-2 no-print">
+                        <button type="button" data-filter="all" aria-pressed="true" data-i18n="projects.filterAll" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-purple-600 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">Todos</button>
+                        <button type="button" data-filter="mobile" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">Mobile</button>
+                        <button type="button" data-filter="web" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">Web</button>
+                        <button type="button" data-filter="iot" aria-pressed="false" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors">IoT / Hardware</button>
                     </div>
                 </div>
 
@@ -529,7 +568,7 @@
     </footer>
 
     <!-- Modal de Detalhes do Projeto -->
-    <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl transform transition-all">
             <div id="modal-media-container" class="relative bg-slate-100 dark:bg-slate-800/80 h-64">
                 <button type="button" id="close-modal-btn" aria-label="Fechar janela de detalhes" class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-slate-900/75 text-white hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors">
@@ -618,7 +657,20 @@
                 pt: {
                     meta: {
                         title: 'Portfólio | Samuel Carvalho',
-                        description: 'Portfólio de Samuel Marinho de Carvalho — Estudante de Ciência da Computação e Estagiário de TI no CAU/BR, com foco em suporte a sistemas corporativos e desenvolvimento web/mobile.'
+                        ogTitle: 'Portfólio | Samuel Carvalho — TI & Desenvolvimento',
+                        description: 'Portfólio de Samuel Marinho de Carvalho — Estudante de Ciência da Computação e Estagiário de TI no CAU/BR, com foco em suporte a sistemas corporativos e desenvolvimento web/mobile.',
+                        ogDescription: 'Conheça minha trajetória em Suporte de TI no CAU/BR, formação em Ciência da Computação e projetos em Web, Mobile e IoT.',
+                        locale: 'pt_BR'
+                    },
+                    a11y: {
+                        skipToContent: 'Pular para o conteúdo principal',
+                        selectLang: 'Selecionar idioma',
+                        toggleTheme: 'Alternar tema claro ou escuro',
+                        openMenu: 'Abrir menu de navegação',
+                        closeMenu: 'Fechar menu de navegação',
+                        filterProjects: 'Filtrar projetos por categoria',
+                        copyEmail: 'Copiar e-mail',
+                        closeModal: 'Fechar janela de detalhes'
                     },
                     nav: {
                         about: 'Sobre',
@@ -634,7 +686,9 @@
                         titleEnd: '.',
                         bio: 'Olá! Eu sou <strong>Samuel Marinho de Carvalho</strong>, estudante de Ciência da Computação e estagiário de TI no CAU/BR, com foco em suporte a sistemas corporativos e desenvolvimento web/mobile.',
                         ctaProjects: 'Ver Projetos',
-                        ctaResume: 'Baixar Currículo'
+                        ctaResume: 'Baixar Currículo',
+                        resumePath: 'assets/Samuel_Carvalho_CV.pdf',
+                        resumeFilename: 'Samuel_Carvalho_CV.pdf'
                     },
                     about: {
                         title: 'Sobre Mim',
@@ -721,7 +775,20 @@
                 en: {
                     meta: {
                         title: 'Portfolio | Samuel Carvalho',
-                        description: 'Portfolio of Samuel Marinho de Carvalho — Computer Science undergraduate and IT Intern at CAU/BR, focused on enterprise systems support and web/mobile development.'
+                        ogTitle: 'Portfolio | Samuel Carvalho — IT & Software Development',
+                        description: 'Portfolio of Samuel Marinho de Carvalho — Computer Science undergraduate and IT Intern at CAU/BR, focused on enterprise systems support and web/mobile development.',
+                        ogDescription: 'Explore my background in IT Support at CAU/BR, Computer Science education, and projects in Web, Mobile, and IoT.',
+                        locale: 'en_US'
+                    },
+                    a11y: {
+                        skipToContent: 'Skip to main content',
+                        selectLang: 'Select language',
+                        toggleTheme: 'Toggle light or dark theme',
+                        openMenu: 'Open navigation menu',
+                        closeMenu: 'Close navigation menu',
+                        filterProjects: 'Filter projects by category',
+                        copyEmail: 'Copy email address',
+                        closeModal: 'Close project details modal'
                     },
                     nav: {
                         about: 'About',
@@ -737,7 +804,9 @@
                         titleEnd: '.',
                         bio: "Hi! I'm <strong>Samuel Marinho de Carvalho</strong>, a Computer Science student and IT Intern at CAU/BR, focused on enterprise systems support and web/mobile development.",
                         ctaProjects: 'View Projects',
-                        ctaResume: 'Download Resume'
+                        ctaResume: 'Download Resume',
+                        resumePath: 'assets/Samuel_Carvalho_Resume.pdf',
+                        resumeFilename: 'Samuel_Carvalho_Resume.pdf'
                     },
                     about: {
                         title: 'About Me',
@@ -941,11 +1010,14 @@
             // 6. REFERÊNCIAS DO DOM
             // =========================================================================
             const dom = {
+                header: document.getElementById('site-header'),
                 toast: document.getElementById('toast'),
                 toastIconWrapper: document.getElementById('toast-icon-wrapper'),
                 toastMessage: document.getElementById('toast-message'),
                 projectsGrid: document.getElementById('projects-grid'),
+                projectFilters: document.getElementById('project-filters'),
                 filterBtns: document.querySelectorAll('.filter-btn'),
+                langGroup: document.getElementById('lang-group'),
                 langBtns: document.querySelectorAll('.lang-btn'),
                 themeToggle: document.getElementById('theme-toggle'),
                 mobileMenuBtn: document.getElementById('mobile-menu-btn'),
@@ -981,9 +1053,11 @@
                     ? 'shrink-0 text-rose-400 dark:text-rose-600'
                     : 'shrink-0 text-emerald-400 dark:text-emerald-600';
 
-                dom.toastIconWrapper.innerHTML = isError
-                    ? '<i data-lucide="alert-circle" class="w-5 h-5"></i>'
-                    : '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
+                dom.toastIconWrapper.textContent = '';
+                const iconEl = document.createElement('i');
+                iconEl.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+                iconEl.className = 'w-5 h-5';
+                dom.toastIconWrapper.appendChild(iconEl);
 
                 renderLucideIcons();
 
@@ -1004,6 +1078,7 @@
                 const img = document.createElement('img');
                 img.alt = project.title[state.lang];
                 img.loading = isModal ? 'eager' : 'lazy';
+                img.decoding = 'async';
                 img.className = isModal
                     ? `w-full h-64 ${project.imageFit}`
                     : `w-full h-full ${project.imageFit} group-hover:scale-105 transition-transform duration-500`;
@@ -1025,11 +1100,11 @@
             }
 
             // =========================================================================
-            // 9. RENDERIZAÇÃO DO GRID DE PROJETOS
+            // 9. RENDERIZAÇÃO DO GRID DE PROJETOS (CONSTRUÇÃO SEGURA SEM innerHTML)
             // =========================================================================
             function renderProjects(filter = state.filter) {
                 state.filter = filter;
-                dom.projectsGrid.innerHTML = '';
+                dom.projectsGrid.textContent = '';
 
                 const filtered = filter === 'all'
                     ? PROJECTS
@@ -1038,10 +1113,6 @@
                 const fragment = document.createDocumentFragment();
 
                 filtered.forEach((project) => {
-                    const title = project.title[state.lang];
-                    const categoryLabel = project.categoryLabel[state.lang];
-                    const shortDesc = project.shortDesc[state.lang];
-
                     const card = document.createElement('article');
                     card.className = 'group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col';
 
@@ -1052,30 +1123,56 @@
 
                     const badge = document.createElement('span');
                     badge.className = 'absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/75 backdrop-blur-md text-white text-xs font-semibold';
-                    badge.textContent = categoryLabel;
+                    badge.textContent = project.categoryLabel[state.lang];
                     mediaWrapper.appendChild(badge);
 
                     // Corpo do Card
                     const body = document.createElement('div');
                     body.className = 'p-6 flex-1 flex flex-col justify-between';
 
-                    const tagsHtml = project.tags
-                        .map((tag) => `<span class="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 text-xs font-medium">${tag}</span>`)
-                        .join('');
+                    const topSection = document.createElement('div');
+                    const titleEl = document.createElement('h3');
+                    titleEl.className = 'text-xl font-bold mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors';
+                    titleEl.textContent = project.title[state.lang];
 
-                    body.innerHTML = `
-                        <div>
-                            <h3 class="text-xl font-bold mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">${title}</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 line-clamp-3">${shortDesc}</p>
-                        </div>
-                        <div>
-                            <div class="flex flex-wrap gap-1.5 mb-5">${tagsHtml}</div>
-                            <button type="button" data-open-modal="${project.id}" class="w-full py-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-purple-600 hover:text-white dark:hover:bg-purple-600 text-sm font-semibold border border-slate-200 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors flex items-center justify-center gap-2">
-                                <span>${t('projects.detailsBtn')}</span>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    `;
+                    const descEl = document.createElement('p');
+                    descEl.className = 'text-sm text-slate-600 dark:text-slate-400 mb-4 line-clamp-3';
+                    descEl.textContent = project.shortDesc[state.lang];
+
+                    topSection.appendChild(titleEl);
+                    topSection.appendChild(descEl);
+
+                    const bottomSection = document.createElement('div');
+                    const tagsContainer = document.createElement('div');
+                    tagsContainer.className = 'flex flex-wrap gap-1.5 mb-5';
+
+                    project.tags.forEach((tag) => {
+                        const tagSpan = document.createElement('span');
+                        tagSpan.className = 'px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 text-xs font-medium';
+                        tagSpan.textContent = tag;
+                        tagsContainer.appendChild(tagSpan);
+                    });
+
+                    const detailsBtn = document.createElement('button');
+                    detailsBtn.type = 'button';
+                    detailsBtn.dataset.openModal = String(project.id);
+                    detailsBtn.className = 'w-full py-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-purple-600 hover:text-white dark:hover:bg-purple-600 text-sm font-semibold border border-slate-200 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors flex items-center justify-center gap-2';
+
+                    const btnLabel = document.createElement('span');
+                    btnLabel.textContent = t('projects.detailsBtn');
+
+                    const btnIcon = document.createElement('i');
+                    btnIcon.setAttribute('data-lucide', 'arrow-up-right');
+                    btnIcon.className = 'w-4 h-4';
+
+                    detailsBtn.appendChild(btnLabel);
+                    detailsBtn.appendChild(btnIcon);
+
+                    bottomSection.appendChild(tagsContainer);
+                    bottomSection.appendChild(detailsBtn);
+
+                    body.appendChild(topSection);
+                    body.appendChild(bottomSection);
 
                     card.appendChild(mediaWrapper);
                     card.appendChild(body);
@@ -1087,7 +1184,7 @@
             }
 
             // =========================================================================
-            // 10. MODAL DE DETALHES DO PROJETO (ACESSÍVEL COM FOCO & ESC)
+            // 10. MODAL DE DETALHES DO PROJETO (COM FOCUS TRAP, ARIA & TECLA ESC)
             // =========================================================================
             function openModal(projectId) {
                 const project = PROJECTS.find((p) => p.id === Number(projectId));
@@ -1107,12 +1204,17 @@
                 dom.modalDesc.textContent = project.fullDesc[state.lang];
                 dom.modalRepo.href = project.repoUrl;
 
-                dom.modalTags.innerHTML = project.tags
-                    .map((tag) => `<span class="px-3 py-1 rounded-lg bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 text-xs font-semibold">${tag}</span>`)
-                    .join('');
+                dom.modalTags.textContent = '';
+                project.tags.forEach((tag) => {
+                    const tagSpan = document.createElement('span');
+                    tagSpan.className = 'px-3 py-1 rounded-lg bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 text-xs font-semibold';
+                    tagSpan.textContent = tag;
+                    dom.modalTags.appendChild(tagSpan);
+                });
 
                 dom.modal.classList.remove('hidden');
                 dom.modal.classList.add('flex');
+                dom.modal.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('overflow-hidden');
 
                 dom.closeModalBtn.focus();
@@ -1123,6 +1225,7 @@
 
                 dom.modal.classList.add('hidden');
                 dom.modal.classList.remove('flex');
+                dom.modal.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('overflow-hidden');
 
                 if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') {
@@ -1130,16 +1233,50 @@
                 }
             }
 
+            function handleModalFocusTrap(e) {
+                if (dom.modal.classList.contains('hidden') || e.key !== 'Tab') return;
+
+                const focusable = dom.modal.querySelectorAll(
+                    'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+                );
+                if (!focusable.length) return;
+
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+
             // =========================================================================
-            // 11. INTERNACIONALIZAÇÃO (PT / EN)
+            // 11. INTERNACIONALIZAÇÃO (PT / EN) COM RENDERIZAÇÃO SEGURA DE TEXTO RICO
             // =========================================================================
-            const HTML_I18N_KEYS = new Set([
+            const RICH_TEXT_I18N_KEYS = new Set([
                 'hero.bio',
                 'exp.item1',
                 'exp.item2',
                 'exp.item3',
                 'exp.item4'
             ]);
+
+            function renderFormattedText(element, text) {
+                element.textContent = '';
+                const parts = String(text).split(/(<strong>.*?<\/strong>)/g);
+                parts.forEach((part) => {
+                    if (part.startsWith('<strong>') && part.endsWith('</strong>')) {
+                        const strong = document.createElement('strong');
+                        strong.textContent = part.slice(8, -9);
+                        element.appendChild(strong);
+                    } else if (part) {
+                        element.appendChild(document.createTextNode(part));
+                    }
+                });
+            }
 
             function setLanguage(lang) {
                 if (lang !== 'pt' && lang !== 'en') return;
@@ -1154,8 +1291,20 @@
                 // Atualiza atributos do documento e SEO dinâmico
                 document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
                 document.title = t('meta.title');
+
                 const metaDesc = document.getElementById('meta-description');
+                const ogTitle = document.getElementById('og-title');
+                const ogDesc = document.getElementById('og-description');
+                const ogLocale = document.getElementById('og-locale');
+                const twitterTitle = document.getElementById('twitter-title');
+                const twitterDesc = document.getElementById('twitter-description');
+
                 if (metaDesc) metaDesc.setAttribute('content', t('meta.description'));
+                if (ogTitle) ogTitle.setAttribute('content', t('meta.ogTitle'));
+                if (ogDesc) ogDesc.setAttribute('content', t('meta.ogDescription'));
+                if (ogLocale) ogLocale.setAttribute('content', t('meta.locale'));
+                if (twitterTitle) twitterTitle.setAttribute('content', t('meta.title'));
+                if (twitterDesc) twitterDesc.setAttribute('content', t('meta.description'));
 
                 // Atualiza estado visual dos botões PT / EN
                 dom.langBtns.forEach((btn) => {
@@ -1167,16 +1316,26 @@
                     btn.classList.toggle('dark:text-slate-500', !isActive);
                 });
 
-                // Traduz elementos textuais
+                // Traduz elementos textuais e rich-text
                 document.querySelectorAll('[data-i18n]').forEach((el) => {
                     const key = el.dataset.i18n;
                     const translated = t(key);
-                    if (HTML_I18N_KEYS.has(key)) {
-                        el.innerHTML = translated;
+                    if (RICH_TEXT_I18N_KEYS.has(key)) {
+                        renderFormattedText(el, translated);
                     } else {
                         el.textContent = translated;
                     }
                 });
+
+                // Atualiza ARIA labels dinâmicos para acessibilidade bilíngue
+                if (dom.langGroup) dom.langGroup.setAttribute('aria-label', t('a11y.selectLang'));
+                if (dom.themeToggle) dom.themeToggle.setAttribute('aria-label', t('a11y.toggleTheme'));
+                if (dom.projectFilters) dom.projectFilters.setAttribute('aria-label', t('a11y.filterProjects'));
+                if (dom.copyEmailBtn) dom.copyEmailBtn.setAttribute('aria-label', t('a11y.copyEmail'));
+                if (dom.closeModalBtn) dom.closeModalBtn.setAttribute('aria-label', t('a11y.closeModal'));
+
+                const isMenuOpen = dom.mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                dom.mobileMenuBtn.setAttribute('aria-label', isMenuOpen ? t('a11y.closeMenu') : t('a11y.openMenu'));
 
                 // Atualiza placeholders do formulário
                 document.getElementById('name').placeholder = t('form.namePlaceholder');
@@ -1184,11 +1343,16 @@
                 document.getElementById('subject').placeholder = t('form.subjectPlaceholder');
                 document.getElementById('message').placeholder = t('form.messagePlaceholder');
 
-                // Atualiza botão de telefone e link do WhatsApp
+                // Atualiza botão de telefone, link do WhatsApp e arquivo do currículo
                 dom.togglePhoneBtn.textContent = state.phoneRevealed
                     ? t('contact.hidePhone')
                     : t('contact.showPhone');
                 dom.whatsappLink.href = getWhatsAppUrl(lang);
+
+                if (dom.downloadCvBtn) {
+                    dom.downloadCvBtn.setAttribute('href', t('hero.resumePath'));
+                    dom.downloadCvBtn.setAttribute('download', t('hero.resumeFilename'));
+                }
 
                 // Re-renderiza cards de projetos no idioma ativo
                 renderProjects(state.filter);
@@ -1210,7 +1374,7 @@
                         document.body.appendChild(tempInput);
                         tempInput.select();
                         document.execCommand('copy');
-                        document.body.removeChild(tempInput);
+                        tempInput.remove();
                     }
                     showToast(t('toast.emailCopied'));
                 } catch (_) {
@@ -1230,18 +1394,27 @@
             }
 
             async function handleResumeClick(e) {
+                // Previne a navegação síncrona para validar a existência do PDF antes do download
+                e.preventDefault();
                 const href = dom.downloadCvBtn.getAttribute('href');
-                // Verifica se o arquivo PDF existe antes de deixar o navegador tentar baixar
+                const filename = dom.downloadCvBtn.getAttribute('download') || 'Samuel_Carvalho_CV.pdf';
+
                 try {
                     const res = await fetch(href, { method: 'HEAD' });
                     if (res.ok) {
                         showToast(t('toast.resumeDownload'));
+                        const tempLink = document.createElement('a');
+                        tempLink.href = href;
+                        tempLink.download = filename;
+                        document.body.appendChild(tempLink);
+                        tempLink.click();
+                        tempLink.remove();
                         return;
                     }
                 } catch (_) {
-                    // Em preview isolado (blob/file) o fetch pode falhar
+                    // Em preview isolado (blob/file://) ou arquivo ausente, aciona fallback de impressão
                 }
-                e.preventDefault();
+
                 showToast(t('toast.resumePrintFallback'));
                 setTimeout(() => window.print(), 600);
             }
@@ -1249,6 +1422,7 @@
             function closeMobileMenu() {
                 dom.mobileMenu.classList.add('hidden');
                 dom.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                dom.mobileMenuBtn.setAttribute('aria-label', t('a11y.openMenu'));
             }
 
             function initScrollSpy() {
@@ -1272,9 +1446,24 @@
                 sections.forEach((section) => observer.observe(section));
             }
 
+            function initHeaderScrollElevation() {
+                if (!dom.header) return;
+                const updateShadow = () => {
+                    dom.header.classList.toggle('shadow-sm', window.scrollY > 10);
+                };
+                window.addEventListener('scroll', updateShadow, { passive: true });
+                updateShadow();
+            }
+
             // =========================================================================
-            // 13. ENVIO DO FORMULÁRIO DE CONTATO (COM TIMEOUT & FALLBACK GMAIL)
+            // 13. ENVIO DO FORMULÁRIO DE CONTATO (VALIDAÇÃO VISUAL, TIMEOUT & FALLBACK)
             // =========================================================================
+            function setFieldError(inputEl, hasError) {
+                inputEl.setAttribute('aria-invalid', String(hasError));
+                inputEl.classList.toggle('border-rose-500', hasError);
+                inputEl.classList.toggle('dark:border-rose-500', hasError);
+            }
+
             async function handleFormSubmit(e) {
                 e.preventDefault();
 
@@ -1282,14 +1471,35 @@
                 const honeypot = document.getElementById('honeypot');
                 if (honeypot && honeypot.value) return;
 
-                const name = document.getElementById('name').value.trim();
-                const email = document.getElementById('email').value.trim();
-                const subject = document.getElementById('subject').value.trim();
-                const message = document.getElementById('message').value.trim();
+                const nameInput = document.getElementById('name');
+                const emailInput = document.getElementById('email');
+                const subjectInput = document.getElementById('subject');
+                const messageInput = document.getElementById('message');
+
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                const subject = subjectInput.value.trim();
+                const message = messageInput.value.trim();
 
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!name || !emailRegex.test(email) || !subject || !message) {
+                const invalidFields = [];
+
+                setFieldError(nameInput, !name);
+                if (!name) invalidFields.push(nameInput);
+
+                const isEmailValid = emailRegex.test(email);
+                setFieldError(emailInput, !isEmailValid);
+                if (!isEmailValid) invalidFields.push(emailInput);
+
+                setFieldError(subjectInput, !subject);
+                if (!subject) invalidFields.push(subjectInput);
+
+                setFieldError(messageInput, !message);
+                if (!message) invalidFields.push(messageInput);
+
+                if (invalidFields.length > 0) {
                     showToast(t('toast.validationError'), true);
+                    invalidFields[0].focus();
                     return;
                 }
 
@@ -1360,6 +1570,7 @@
                 dom.mobileMenuBtn.addEventListener('click', () => {
                     const isHidden = dom.mobileMenu.classList.toggle('hidden');
                     dom.mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+                    dom.mobileMenuBtn.setAttribute('aria-label', !isHidden ? t('a11y.closeMenu') : t('a11y.openMenu'));
                 });
 
                 dom.mobileMenu.querySelectorAll('a').forEach((link) => {
@@ -1370,9 +1581,11 @@
                 dom.filterBtns.forEach((btn) => {
                     btn.addEventListener('click', () => {
                         dom.filterBtns.forEach((b) => {
+                            b.setAttribute('aria-pressed', 'false');
                             b.classList.remove('bg-purple-600', 'text-white');
                             b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
                         });
+                        btn.setAttribute('aria-pressed', 'true');
                         btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
                         btn.classList.add('bg-purple-600', 'text-white');
                         renderProjects(btn.dataset.filter);
@@ -1387,7 +1600,7 @@
                     }
                 });
 
-                // Fechar Modal (Botão, Backdrop e Tecla Esc)
+                // Fechar Modal (Botão, Backdrop, Tecla Esc e Focus Trap)
                 dom.closeModalBtn.addEventListener('click', closeModal);
                 dom.modal.addEventListener('click', (e) => {
                     if (e.target === dom.modal) closeModal();
@@ -1397,7 +1610,14 @@
                     if (e.key === 'Escape') {
                         closeModal();
                         closeMobileMenu();
+                    } else {
+                        handleModalFocusTrap(e);
                     }
+                });
+
+                // Limpa feedback de erro ao digitar no formulário
+                dom.contactForm.querySelectorAll('input, textarea').forEach((field) => {
+                    field.addEventListener('input', () => setFieldError(field, false));
                 });
 
                 // Ações de Contato & Currículo
@@ -1405,6 +1625,12 @@
                 dom.togglePhoneBtn.addEventListener('click', togglePhoneVisibility);
                 dom.downloadCvBtn.addEventListener('click', handleResumeClick);
                 dom.contactForm.addEventListener('submit', handleFormSubmit);
+
+                // Garante hidratação dos ícones Lucide assim que o script defer terminar
+                const lucideScript = document.getElementById('lucide-script');
+                if (lucideScript) {
+                    lucideScript.addEventListener('load', renderLucideIcons);
+                }
             }
 
             function init() {
@@ -1416,6 +1642,7 @@
                 bindEvents();
                 setLanguage(state.lang);
                 initScrollSpy();
+                initHeaderScrollElevation();
                 renderLucideIcons();
             }
 
