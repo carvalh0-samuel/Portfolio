@@ -1534,7 +1534,7 @@
                 dom.submitText.textContent = t('form.sendingBtn');
 
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 8000);
+                const timeoutId = setTimeout(() => controller.abort(), 25000);
 
                 try {
                     const formData = new FormData();
@@ -1543,6 +1543,7 @@
                     formData.append('_subject', `Portfólio: ${subject}`);
                     formData.append('message', message);
                     formData.append('_template', 'table');
+                    formData.append('_captcha', 'false');
 
                     const response = await fetch(`https://formsubmit.co/ajax/${getContactEmail()}`, {
                         method: 'POST',
