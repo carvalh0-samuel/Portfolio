@@ -8,6 +8,10 @@ Portfólio pessoal bilíngue (**PT / EN**) desenvolvido para apresentar minha tr
 
 🔗 **Acesse o projeto online:** [https://carvalh0-samuel.github.io/Portfolio/](https://carvalh0-samuel.github.io/Portfolio/)
 
+---
+
+## 📷 Captura de Tela
+
 ![Prévia do Portfólio Samuel.dev](assets/portfolio.png)
 
 ---
